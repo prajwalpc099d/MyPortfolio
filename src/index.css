@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Portfolio Design System - Modern Tech Aesthetic */
+
+@layer base {
+  :root {
+    /* Core Colors - Light Mode */
+    --background: 248 250 252;
+    --foreground: 215 25% 15%;
+
+    --card: 255 255 255;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 255 255 255;
+    --popover-foreground: 215 25% 15%;
+
+    /* Brand Colors - Modern Blue/Purple Gradient Theme */
+    --primary: 217 91% 60%;
+    --primary-foreground: 255 255 255;
+    --primary-dark: 217 91% 45%;
+
+    --secondary: 270 95% 75%;
+    --secondary-foreground: 255 255 255;
+
+    --accent: 280 100% 85%;
+    --accent-foreground: 215 25% 15%;
+
+    /* Neutral Colors */
+    --muted: 248 250 252;
+    --muted-foreground: 215 16% 47%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 255 255 255;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom Portfolio Colors */
+    --hero-bg: 225 15% 98%;
+    --section-bg: 255 255 255;
+    --gradient-start: 217 91% 60%;
+    --gradient-end: 270 95% 75%;
+    --text-primary: 215 25% 15%;
+    --text-secondary: 215 16% 47%;
+    --skill-bg: 217 91% 97%;
+    --project-shadow: 217 91% 85%;
+
+    /* Animations */
+    --transition-base: all 0.2s ease-out;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --bounce-smooth: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Core Colors - Dark Mode */
+    --background: 222 47% 5%;
+    --foreground: 248 250 252;
+
+    --card: 222 47% 8%;
+    --card-foreground: 248 250 252;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 248 250 252;
+
+    /* Brand Colors - Dark Mode Adjustments */
+    --primary: 217 91% 70%;
+    --primary-foreground: 222 47% 5%;
+    --primary-dark: 217 91% 55%;
+
+    --secondary: 270 95% 65%;
+    --secondary-foreground: 222 47% 5%;
+
+    --accent: 280 100% 75%;
+    --accent-foreground: 222 47% 5%;
+
+    /* Neutral Colors - Dark Mode */
+    --muted: 222 47% 12%;
+    --muted-foreground: 215 20% 65%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 248 250 252;
+
+    --border: 222 47% 15%;
+    --input: 222 47% 15%;
+    --ring: 217 91% 70%;
+
+    /* Custom Portfolio Colors - Dark Mode */
+    --hero-bg: 222 47% 6%;
+    --section-bg: 222 47% 8%;
+    --gradient-start: 217 91% 70%;
+    --gradient-end: 270 95% 65%;
+    --text-primary: 248 250 252;
+    --text-secondary: 215 20% 65%;
+    --skill-bg: 222 47% 12%;
+    --project-shadow: 217 91% 15%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    transition: var(--transition-base);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Custom Gradient Utilities */
+  .gradient-primary {
+    background: linear-gradient(135deg, 
+      hsl(var(--gradient-start)), 
+      hsl(var(--gradient-end)));
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, 
+      hsl(var(--gradient-start)), 
+      hsl(var(--gradient-end)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animation Utilities */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s var(--bounce-smooth);
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px hsl(var(--project-shadow) / 0.3);
+  }
+
+  /* Backdrop Blur */
+  .backdrop-blur-custom {
+    backdrop-filter: blur(12px);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
