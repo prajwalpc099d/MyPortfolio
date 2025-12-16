@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Mail, Briefcase } from "lucide-react";
+import { Github, Linkedin, Mail, Briefcase, PhoneCall } from "lucide-react";
 import profilePic from "../../My_Profile_Pic.jpg";
 
 const Footer = () => {
@@ -15,9 +15,9 @@ const Footer = () => {
 
   const socialLinks = [
     { name: "GitHub", icon: Github, href: "https://github.com/prajwalpc099d" },
-    { name: "LinkedIn", icon: Linkedin, href: "https://www.linkedin.com/in/prajwalk2408/" },
+    { name: "LinkedIn", icon: Linkedin, href: "https://www.linkedin.com/in/prajwalpkulkarni/" },
     { name: "Email", icon: Mail, href: "https://mail.google.com/mail/u/0/#inbox?compose=DmwnWsLLjxFFpXTfMSrSvcnBRMCJPTTBrvsXDhwCLcDHqRqChxdhVfXdxcPCnrLTQCRNmBbPHQgb" },
-    { name: "Phone", icon: Briefcase, href: "tel:+917411711960" },
+    { name: "Phone", icon: PhoneCall, href: "tel:+917411711960" },
   ];
 
   return (
@@ -36,8 +36,8 @@ const Footer = () => {
               <h3 className="text-xl font-bold gradient-text">Prajwal Kulkarni</h3>
             </div>
             <p className="text-text-secondary text-sm leading-relaxed">
-              Full-Stack Developer passionate about creating innovative solutions
-              with modern technologies. Specializing in Android, Web, and AI applications.
+              Full-Stack Developer with hands-on experience building scalable web and mobile applications, AI/ML-powered systems, and data-driven solutions using modern frameworks and cloud technologies.
+
             </p>
           </motion.div>
 
@@ -99,7 +99,7 @@ const Footer = () => {
           className="mt-8 pt-8 border-t border-border text-center"
         >
           <p className="text-text-secondary text-sm">
-            © {currentYear} Prajwal Kulkarni. All rights reserved. Built with React & Tailwind CSS.
+            © {currentYear} Prajwal Kulkarni. All rights reserved.
           </p>
         </motion.div>
       </div>

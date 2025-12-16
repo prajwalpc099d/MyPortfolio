@@ -5,34 +5,35 @@
 /* Portfolio Design System - Modern Tech Aesthetic */
 
 @layer base {
+  
   :root {
     /* Core Colors - Light Mode */
-    --background: 248 250 252;
+    --background: 210 40% 98%;
     --foreground: 215 25% 15%;
 
-    --card: 255 255 255;
+    --card: 0 0% 100%;
     --card-foreground: 215 25% 15%;
 
-    --popover: 255 255 255;
+    --popover: 0 0% 100%;
     --popover-foreground: 215 25% 15%;
 
     /* Brand Colors - Modern Blue/Purple Gradient Theme */
     --primary: 217 91% 60%;
-    --primary-foreground: 255 255 255;
+    --primary-foreground: 0 0% 100%;
     --primary-dark: 217 91% 45%;
 
     --secondary: 270 95% 75%;
-    --secondary-foreground: 255 255 255;
+    --secondary-foreground: 0 0% 100%;
 
     --accent: 280 100% 85%;
     --accent-foreground: 215 25% 15%;
 
     /* Neutral Colors */
-    --muted: 248 250 252;
+    --muted: 210 40% 98%;
     --muted-foreground: 215 16% 47%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 255 255 255;
+    --destructive-foreground: 0 0% 100%;
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
@@ -42,7 +43,7 @@
 
     /* Custom Portfolio Colors */
     --hero-bg: 225 15% 98%;
-    --section-bg: 255 255 255;
+    --section-bg: 0 0% 100%;
     --gradient-start: 217 91% 60%;
     --gradient-end: 270 95% 75%;
     --text-primary: 215 25% 15%;
@@ -75,13 +76,13 @@
   .dark {
     /* Core Colors - Dark Mode */
     --background: 222 47% 5%;
-    --foreground: 248 250 252;
+    --foreground: 210 40% 98%;
 
     --card: 222 47% 8%;
-    --card-foreground: 248 250 252;
+    --card-foreground: 210 40% 98%;
 
     --popover: 222 47% 8%;
-    --popover-foreground: 248 250 252;
+    --popover-foreground: 210 40% 98%;
 
     /* Brand Colors - Dark Mode Adjustments */
     --primary: 217 91% 70%;
@@ -99,7 +100,7 @@
     --muted-foreground: 215 20% 65%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 248 250 252;
+    --destructive-foreground: 210 40% 98%;
 
     --border: 222 47% 15%;
     --input: 222 47% 15%;
@@ -110,7 +111,7 @@
     --section-bg: 222 47% 8%;
     --gradient-start: 217 91% 70%;
     --gradient-end: 270 95% 65%;
-    --text-primary: 248 250 252;
+    --text-primary: 210 40% 98%;
     --text-secondary: 215 20% 65%;
     --skill-bg: 222 47% 12%;
     --project-shadow: 217 91% 15%;
@@ -133,10 +134,31 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     transition: var(--transition-base);
+    background-color: hsl(var(--background));
+  overscroll-behavior: none;
   }
 
   html {
+    background-color: hsl(var(--background));
+    overscroll-behavior: none;
     scroll-behavior: smooth;
+  }
+ 
+
+
+  /* Performance optimizations for animations */
+  [data-framer-component] {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Optimize animated elements */
+  .animate-float,
+  .animate-float-delayed,
+  .gradient-text-animated {
+    will-change: transform;
+    transform: translateZ(0);
   }
 }
 
@@ -169,6 +191,8 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
     animation: shimmer 3s linear infinite;
+    will-change: background-position;
+    transform: translateZ(0);
   }
 
   /* Animation Utilities */
@@ -298,6 +322,18 @@
 @keyframes shimmer {
   0% { background-position: 0% 50%; }
   100% { background-position: 200% 50%; }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @keyframes glow {

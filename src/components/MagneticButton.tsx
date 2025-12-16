@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import { ReactNode, useRef } from "react";
 
 interface MagneticButtonProps {
@@ -8,16 +8,17 @@ interface MagneticButtonProps {
 
 const MagneticButton = ({ children, className = "" }: MagneticButtonProps) => {
   const ref = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
   
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   
-  const springConfig = { damping: 15, stiffness: 150 };
+  const springConfig = { damping: 20, stiffness: 200 };
   const xSpring = useSpring(x, springConfig);
   const ySpring = useSpring(y, springConfig);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
+    if (!ref.current || shouldReduceMotion) return;
     
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
@@ -40,7 +41,11 @@ const MagneticButton = ({ children, className = "" }: MagneticButtonProps) => {
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ x: xSpring, y: ySpring }}
+      style={{ 
+        x: shouldReduceMotion ? 0 : xSpring, 
+        y: shouldReduceMotion ? 0 : ySpring,
+        willChange: "transform"
+      }}
       className={className}
     >
       {children}
